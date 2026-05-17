@@ -1,4 +1,4 @@
-# إعداد Dashboard والتقارير
+﻿# إعداد Dashboard والتقارير
 
 ## 1. إنشاء Index Pattern
 
@@ -57,7 +57,7 @@ Automatically overwrite conflicts
 يوصى بإضافة فلتر عام على Dashboard:
 
 ```text
-data.devname: ALFA_EDGE_FW
+data.devname: <FORTIGATE_HOSTNAME>
 ```
 
 ## 5. التقارير
@@ -72,4 +72,5 @@ data.devname: ALFA_EDGE_FW
 - أعلى تطبيقات حسب `data.app`.
 - الدول الوجهة الأكثر ظهوراً.
 - الأحداث المحجوبة أو عالية الخطورة.
+
 

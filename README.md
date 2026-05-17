@@ -1,4 +1,4 @@
-# FortiGate Syslog Integration with Wazuh SIEM
+﻿# FortiGate Syslog Integration with Wazuh SIEM
 
 Technical and operational documentation for integrating a FortiGate firewall with Wazuh SIEM for centralized firewall log collection, dashboarding, reporting, and security monitoring.
 
@@ -8,12 +8,12 @@ This repository documents the HQ firewall integration only.
 
 | Component | Value |
 |---|---|
-| Organization | Alfa HealthCare |
+| Organization | Example Healthcare Organization |
 | Firewall | FortiGate HQ firewall |
 | FortiOS | 7.6.x |
-| Wazuh Server | `192.168.88.70` |
-| Wazuh Network Gateway | `192.168.88.1` |
-| FortiGate Network Gateway | `172.16.16.254` |
+| Wazuh Server | `<WAZUH_SERVER_IP>` |
+| Wazuh Network Gateway | `<WAZUH_NETWORK_GATEWAY_IP>` |
+| FortiGate Network Gateway | `<FORTIGATE_NETWORK_GATEWAY_IP>` |
 | Syslog Protocol | UDP |
 | Syslog Port | `514` |
 | Syslog Facility | `local7` |
@@ -39,7 +39,7 @@ This repository documents a same-infrastructure HQ deployment only.
 ## Quick Start
 
 1. Configure Wazuh to listen for FortiGate Syslog on UDP/514.
-2. Configure FortiGate to send Syslog to `192.168.88.70`.
+2. Configure FortiGate to send Syslog to `<WAZUH_SERVER_IP>`.
 3. Verify packet arrival with `tcpdump`.
 4. Verify decoded events in Wazuh archives and Dashboard.
 5. Import the FortiGate dashboard NDJSON file.
@@ -56,3 +56,4 @@ Detailed steps are available in:
 Do not publish real firewall backups, raw logs, credentials, public IP ownership data, patient data, or internal architecture details beyond the approved scope.
 
 All samples in this repository should be sanitized before publishing.
+

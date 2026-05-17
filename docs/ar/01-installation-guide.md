@@ -1,4 +1,4 @@
-# دليل تنفيذ ربط FortiGate مع Wazuh
+﻿# دليل تنفيذ ربط FortiGate مع Wazuh
 
 ## 1. الهدف
 
@@ -10,19 +10,19 @@
 
 | العنصر | القيمة |
 |---|---|
-| Wazuh Server | `192.168.88.70` |
-| Wazuh Network Gateway | `192.168.88.1` |
-| FortiGate Network Gateway | `172.16.16.254` |
+| Wazuh Server | `<WAZUH_SERVER_IP>` |
+| Wazuh Network Gateway | `<WAZUH_NETWORK_GATEWAY_IP>` |
+| FortiGate Network Gateway | `<FORTIGATE_NETWORK_GATEWAY_IP>` |
 | البروتوكول | UDP Syslog |
 | المنفذ | `514` |
 | Facility | `local7` |
-| FortiGate Hostname | `ALFA_EDGE_FW` |
+| FortiGate Hostname | `<FORTIGATE_HOSTNAME>` |
 
 ## 3. المتطلبات
 
 - صلاحية إدارية على Wazuh Server.
 - صلاحية إدارية على FortiGate.
-- التأكد من أن FortiGate يستطيع الوصول إلى `192.168.88.70` على UDP/514.
+- التأكد من أن FortiGate يستطيع الوصول إلى `<WAZUH_SERVER_IP>` على UDP/514.
 - التأكد من أن سياسات الجدار الناري تسمح بإرسال Syslog إلى Wazuh.
 
 ## 4. إعداد Wazuh Server
@@ -40,13 +40,13 @@ sudo nano /var/ossec/etc/ossec.conf
   <connection>syslog</connection>
   <port>514</port>
   <protocol>udp</protocol>
-  <allowed-ips>192.168.88.1/32</allowed-ips>
+  <allowed-ips><WAZUH_NETWORK_GATEWAY_IP>/32</allowed-ips>
 </remote>
 ```
 
-> ملاحظة: `allowed-ips` هنا يستخدم عنوان الواجهة التي تظهر منها رسائل FortiGate عند وصولها إلى Wazuh. في البيئة الحالية ظهرت الحزم من `192.168.88.1`.
+> ملاحظة: `allowed-ips` هنا يستخدم عنوان الواجهة التي تظهر منها رسائل FortiGate عند وصولها إلى Wazuh. في البيئة الحالية ظهرت الحزم من `<WAZUH_NETWORK_GATEWAY_IP>`.
 
-> توضيح: `192.168.88.1` هو Gateway الخاص بشبكة Wazuh Server، بينما `172.16.16.254` هو FortiGate Gateway المسؤول عن الـ routing داخل الشبكة.
+> توضيح: `<WAZUH_NETWORK_GATEWAY_IP>` هو Gateway الخاص بشبكة Wazuh Server، بينما `<FORTIGATE_NETWORK_GATEWAY_IP>` هو FortiGate Gateway المسؤول عن الـ routing داخل الشبكة.
 
 ## 5. تفعيل Archive Logging
 
@@ -82,7 +82,7 @@ udp  UNCONN  0  0  0.0.0.0:514  0.0.0.0:*  users:(("wazuh-remoted",pid=XXXXX))
 ```text
 config log syslogd setting
     set status enable
-    set server "192.168.88.70"
+    set server "<WAZUH_SERVER_IP>"
     set port 514
     set mode udp
     set facility local7
@@ -109,7 +109,7 @@ end
 
 ```text
 config system global
-    set hostname ALFA_EDGE_FW
+    set hostname <FORTIGATE_HOSTNAME>
 end
 ```
 
@@ -146,7 +146,7 @@ end
 sudo tcpdump -i any port 514 -nn -c 50
 ```
 
-النتيجة المتوقعة هي ظهور حزم Syslog قادمة إلى `192.168.88.70:514`.
+النتيجة المتوقعة هي ظهور حزم Syslog قادمة إلى `<WAZUH_SERVER_IP>:514`.
 
 للتحقق من السجلات:
 
@@ -157,6 +157,7 @@ sudo tail -f /var/ossec/logs/archives/archives.log
 يجب ظهور أحداث تحتوي على:
 
 ```text
-devname="ALFA_EDGE_FW"
+devname="<FORTIGATE_HOSTNAME>"
 type=traffic
 ```
+

@@ -1,4 +1,4 @@
-# Dashboard and Reporting
+﻿# Dashboard and Reporting
 
 ## 1. Create Index Pattern
 
@@ -57,7 +57,7 @@ Automatically overwrite conflicts
 Recommended dashboard-level filter:
 
 ```text
-data.devname: ALFA_EDGE_FW
+data.devname: <FORTIGATE_HOSTNAME>
 ```
 
 ## 5. Reporting
@@ -72,4 +72,5 @@ Minimum monthly report scope:
 - Top applications by `data.app`.
 - Top destination countries.
 - Blocked or high-risk events.
+
 

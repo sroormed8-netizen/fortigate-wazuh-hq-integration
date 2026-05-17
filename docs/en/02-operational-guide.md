@@ -1,11 +1,11 @@
-# Operational Guide
+﻿# Operational Guide
 
 ## 1. Data Flow
 
 ```text
 HQ FortiGate
   -> UDP Syslog/514
-  -> Wazuh Server 192.168.88.70
+  -> Wazuh Server <WAZUH_SERVER_IP>
   -> wazuh-remoted
   -> wazuh-analysisd
   -> OpenSearch index wazuh-alerts-*
@@ -67,4 +67,5 @@ It does not need to stay open for the Dashboard to receive or display data. Wazu
 `data.dstcountry` represents the destination country reached by users or systems. It does not indicate the physical location of the firewall.
 
 Countries such as France, United States, or Germany may be normal for SaaS, cloud services, CDN traffic, or business applications. Unexpected countries should be reviewed after enough baseline data is collected.
+
 

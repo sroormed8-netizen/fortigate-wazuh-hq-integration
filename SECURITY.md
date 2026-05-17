@@ -1,4 +1,4 @@
-# Security Policy
+﻿# Security Policy
 
 This repository may contain security operations documentation and SIEM integration guidance. It must not contain secrets or sensitive production data.
 
@@ -30,3 +30,4 @@ Optional secret scanning:
 ```bash
 gitleaks detect --source .
 ```
+

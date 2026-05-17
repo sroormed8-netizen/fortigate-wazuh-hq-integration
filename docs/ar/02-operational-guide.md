@@ -1,11 +1,11 @@
-# الدليل التشغيلي
+﻿# الدليل التشغيلي
 
 ## 1. مسار البيانات
 
 ```text
 FortiGate HQ
   -> UDP Syslog/514
-  -> Wazuh Server 192.168.88.70
+  -> Wazuh Server <WAZUH_SERVER_IP>
   -> wazuh-remoted
   -> wazuh-analysisd
   -> OpenSearch index wazuh-alerts-*
@@ -67,4 +67,5 @@ sudo tail -f /var/ossec/logs/archives/archives.log
 الحقل `data.dstcountry` يمثل الدولة التي يتصل بها المستخدمون أو الأنظمة، وليس موقع الجدار الناري.
 
 ظهور دول مثل France أو United States أو Germany قد يكون طبيعياً عند استخدام خدمات Cloud أو SaaS. يجب مراجعة الدول غير المتوقعة بعد جمع بيانات كافية.
+
 

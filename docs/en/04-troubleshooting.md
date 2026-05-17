@@ -1,4 +1,4 @@
-# Troubleshooting
+﻿# Troubleshooting
 
 ## 1. Wazuh Is Not Listening on UDP/514
 
@@ -31,7 +31,7 @@ sudo tcpdump -i any port 514 -nn -c 50
 If no packets appear, review:
 
 - FortiGate Syslog settings.
-- Firewall policy allowing access to `192.168.88.70:514`.
+- Firewall policy allowing access to `<WAZUH_SERVER_IP>:514`.
 - Network routing between FortiGate and Wazuh.
 
 ## 3. `archives.log` Does Not Exist
@@ -77,6 +77,7 @@ Verify:
 
 - The dashboard time range is correct.
 - The index pattern `wazuh-alerts-*` exists.
-- The filter is correct, for example `data.devname: ALFA_EDGE_FW`.
+- The filter is correct, for example `data.devname: <FORTIGATE_HOSTNAME>`.
 - Events are visible in `archives.log`.
+
 

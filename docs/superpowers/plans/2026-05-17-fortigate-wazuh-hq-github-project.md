@@ -1,4 +1,4 @@
-# FortiGate Wazuh HQ GitHub Project Implementation Plan
+﻿# FortiGate Wazuh HQ GitHub Project Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -61,4 +61,5 @@ git commit -m "Initial FortiGate Wazuh HQ documentation"
 ```
 
 Expected: a local Git repository with one initial commit.
+
 

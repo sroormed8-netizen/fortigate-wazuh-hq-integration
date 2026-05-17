@@ -1,4 +1,4 @@
-# Changelog
+﻿# Changelog
 
 ## 1.0.0 - 2026-05-17
 
@@ -9,4 +9,5 @@
 - Added troubleshooting guide.
 - Added Wazuh and FortiGate configuration snippets.
 - Added sanitized FortiGate log sample.
+
 

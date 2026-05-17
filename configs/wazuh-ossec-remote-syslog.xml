@@ -1,4 +1,4 @@
-<!--
+﻿<!--
   Wazuh FortiGate Syslog listener for HQ firewall.
   Add this block inside <ossec_config> in /var/ossec/etc/ossec.conf.
 -->
@@ -6,10 +6,11 @@
   <connection>syslog</connection>
   <port>514</port>
   <protocol>udp</protocol>
-  <allowed-ips>192.168.88.1/32</allowed-ips>
+  <allowed-ips><WAZUH_NETWORK_GATEWAY_IP>/32</allowed-ips>
 </remote>
 
 <!-- Enable archives if raw event verification is required. -->
 <logall>yes</logall>
 <logall_json>yes</logall_json>
+
 
