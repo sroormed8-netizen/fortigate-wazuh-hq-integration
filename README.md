@@ -52,10 +52,21 @@ Recommended screenshot files:
 
 When sanitized screenshots are available, reference them in this section:
 
-```markdown
+### FortiGate Syslog Settings
+
 ![FortiGate Syslog Settings](assets/screenshots/fortigate-syslog-settings.png)
-![Wazuh FortiGate Dashboard](assets/screenshots/fortigate-dashboard-overview.png)
-```
+
+### Wazuh Syslog Listener
+
+![Wazuh Syslog Listener](assets/screenshots/wazuh-syslog-listener.png)
+
+### Wazuh FortiGate Events
+
+![Wazuh FortiGate Events](assets/screenshots/wazuh-fortigate-events.png)
+
+### FortiGate Dashboard Overview
+
+![FortiGate Dashboard Overview](assets/screenshots/fortigate-dashboard-overview.png)
 
 ## Quick Start
 
