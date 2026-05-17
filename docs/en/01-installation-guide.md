@@ -4,15 +4,15 @@
 
 This guide documents how to integrate the HQ FortiGate firewall with Wazuh SIEM using Syslog for centralized firewall log collection and analysis.
 
-This version covers one HQ firewall only. Remote branch firewalls over Site-to-Site VPN are out of scope and should be documented separately.
+This version covers one HQ firewall only within the same infrastructure.
 
 ## 2. Approved Architecture
 
 | Component | Value |
 |---|---|
 | Wazuh Server | `192.168.88.70` |
-| Gateway | `192.168.88.1` |
-| HQ FortiGate | `172.16.16.254` |
+| Wazuh Network Gateway | `192.168.88.1` |
+| FortiGate Network Gateway | `172.16.16.254` |
 | Protocol | UDP Syslog |
 | Port | `514` |
 | Facility | `local7` |
@@ -45,6 +45,8 @@ Add the following block inside `<ossec_config>`:
 ```
 
 > Note: `allowed-ips` should match the IP address seen by Wazuh as the FortiGate Syslog source. In the verified HQ environment, packets were received from `192.168.88.1`.
+
+> Clarification: `192.168.88.1` is the Wazuh Server network gateway, while `172.16.16.254` is the FortiGate network gateway responsible for routing inside the network.
 
 ## 5. Enable Archive Logging
 
@@ -158,4 +160,3 @@ Expected indicators:
 devname="ALFA_EDGE_FW"
 type=traffic
 ```
-

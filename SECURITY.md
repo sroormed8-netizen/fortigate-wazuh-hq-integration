@@ -7,7 +7,6 @@ This repository may contain security operations documentation and SIEM integrati
 - Passwords, API keys, tokens, or `.env` files
 - Raw FortiGate logs from production
 - Full firewall configuration backups
-- VPN pre-shared keys or tunnel parameters
 - Patient, employee, or customer data
 - Internal IP mapping beyond the documented approved scope
 - Screenshots showing usernames, public IP ownership, alerts with sensitive payloads, or exposed infrastructure details
@@ -31,4 +30,3 @@ Optional secret scanning:
 ```bash
 gitleaks detect --source .
 ```
-

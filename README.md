@@ -12,14 +12,14 @@ This repository documents the HQ firewall integration only.
 | Firewall | FortiGate HQ firewall |
 | FortiOS | 7.6.x |
 | Wazuh Server | `192.168.88.70` |
-| Wazuh Gateway | `192.168.88.1` |
-| FortiGate Routing Interface | `172.16.16.254` |
+| Wazuh Network Gateway | `192.168.88.1` |
+| FortiGate Network Gateway | `172.16.16.254` |
 | Syslog Protocol | UDP |
 | Syslog Port | `514` |
 | Syslog Facility | `local7` |
 | Dashboard Index Pattern | `wazuh-alerts-*` |
 
-Remote branch firewalls connected through Site-to-Site VPN are intentionally out of scope for this version. They should be documented and validated separately.
+This repository documents a same-infrastructure HQ deployment only.
 
 ## Repository Structure
 
@@ -53,7 +53,6 @@ Detailed steps are available in:
 
 ## Security Notice
 
-Do not publish real firewall backups, raw logs, credentials, VPN parameters, public IP ownership data, patient data, or internal architecture details beyond the approved scope.
+Do not publish real firewall backups, raw logs, credentials, public IP ownership data, patient data, or internal architecture details beyond the approved scope.
 
 All samples in this repository should be sanitized before publishing.
-

@@ -4,15 +4,15 @@
 
 يوضح هذا الدليل خطوات ربط جدار FortiGate في المقر الرئيسي مع منصة Wazuh SIEM لاستقبال وتحليل سجلات الجدار الناري عبر Syslog.
 
-يركز هذا الإصدار على جدار ناري واحد فقط في المقر الرئيسي. لا يشمل هذا الدليل ربط جدران نارية في مواقع أخرى عبر Site-to-Site VPN.
+يركز هذا الإصدار على جدار ناري واحد فقط في المقر الرئيسي ضمن نفس البنية التحتية. لا يشمل هذا الدليل ربط جدران نارية في مواقع أخرى.
 
 ## 2. البنية المعتمدة
 
 | العنصر | القيمة |
 |---|---|
 | Wazuh Server | `192.168.88.70` |
-| Gateway | `192.168.88.1` |
-| FortiGate HQ | `172.16.16.254` |
+| Wazuh Network Gateway | `192.168.88.1` |
+| FortiGate Network Gateway | `172.16.16.254` |
 | البروتوكول | UDP Syslog |
 | المنفذ | `514` |
 | Facility | `local7` |
@@ -45,6 +45,8 @@ sudo nano /var/ossec/etc/ossec.conf
 ```
 
 > ملاحظة: `allowed-ips` هنا يستخدم عنوان الواجهة التي تظهر منها رسائل FortiGate عند وصولها إلى Wazuh. في البيئة الحالية ظهرت الحزم من `192.168.88.1`.
+
+> توضيح: `192.168.88.1` هو Gateway الخاص بشبكة Wazuh Server، بينما `172.16.16.254` هو FortiGate Gateway المسؤول عن الـ routing داخل الشبكة.
 
 ## 5. تفعيل Archive Logging
 
@@ -158,4 +160,3 @@ sudo tail -f /var/ossec/logs/archives/archives.log
 devname="ALFA_EDGE_FW"
 type=traffic
 ```
-
