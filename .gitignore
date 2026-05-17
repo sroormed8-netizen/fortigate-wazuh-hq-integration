@@ -1,0 +1,33 @@
+# Secrets and credentials
+.env
+*.env
+*token*
+*Token*
+*password*
+*Password*
+*secret*
+*Secret*
+secrets.*
+credentials.*
+
+# Logs and raw exports
+*.log
+logs/
+raw/
+exports/raw/
+*.pcap
+*.pcapng
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+*.tmp
+
+# Python/automation cache
+__pycache__/
+*.pyc
+.venv/
+venv/
+
