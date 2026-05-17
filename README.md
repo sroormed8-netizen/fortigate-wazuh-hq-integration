@@ -30,10 +30,31 @@ This repository documents a same-infrastructure HQ deployment only.
 │   └── en/                  # English guides
 ├── configs/                 # Reusable Wazuh and FortiGate snippets
 ├── dashboards/              # Wazuh Dashboard saved objects
+├── assets/screenshots/      # Sanitized screenshots for GitHub documentation
 ├── examples/                # Sanitized example logs
 ├── SECURITY.md
 ├── CHANGELOG.md
 └── README.md
+```
+
+## Screenshots
+
+Screenshots should be added only after sanitization. Do not publish images that expose real IP addresses, hostnames, usernames, device serial numbers, public IP ownership data, event payloads, or organization-specific identifiers.
+
+Recommended screenshot files:
+
+| File | Purpose |
+|---|---|
+| `assets/screenshots/fortigate-syslog-settings.png` | FortiGate Syslog configuration view |
+| `assets/screenshots/wazuh-syslog-listener.png` | Wazuh UDP/514 listener verification |
+| `assets/screenshots/wazuh-fortigate-events.png` | Wazuh Discover view showing FortiGate events |
+| `assets/screenshots/fortigate-dashboard-overview.png` | Final FortiGate monitoring dashboard |
+
+When sanitized screenshots are available, reference them in this section:
+
+```markdown
+![FortiGate Syslog Settings](assets/screenshots/fortigate-syslog-settings.png)
+![Wazuh FortiGate Dashboard](assets/screenshots/fortigate-dashboard-overview.png)
 ```
 
 ## Quick Start
@@ -50,6 +71,8 @@ Detailed steps are available in:
 - [English installation guide](docs/en/01-installation-guide.md)
 - [Arabic operational guide](docs/ar/02-operational-guide.md)
 - [English operational guide](docs/en/02-operational-guide.md)
+- [Arabic screenshot sanitization guide](docs/ar/05-screenshot-sanitization.md)
+- [English screenshot sanitization guide](docs/en/05-screenshot-sanitization.md)
 
 ## Security Notice
 

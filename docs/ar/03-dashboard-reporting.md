@@ -73,4 +73,23 @@ data.devname: <FORTIGATE_HOSTNAME>
 - الدول الوجهة الأكثر ظهوراً.
 - الأحداث المحجوبة أو عالية الخطورة.
 
+## 6. الصور التوضيحية
+
+يفضل إضافة screenshots للمشروع بعد تنظيفها من أي معلومات حساسة. المسار المقترح:
+
+```text
+assets/screenshots/
+```
+
+الصور المقترحة:
+
+| الملف | الغرض |
+|---|---|
+| `fortigate-syslog-settings.png` | شاشة إعداد Syslog في FortiGate |
+| `wazuh-syslog-listener.png` | التحقق من أن Wazuh يستمع على UDP/514 |
+| `wazuh-fortigate-events.png` | ظهور أحداث FortiGate داخل Wazuh |
+| `fortigate-dashboard-overview.png` | لوحة FortiGate النهائية |
+
+قبل النشر يجب إخفاء العناوين، أسماء الأجهزة، أسماء المستخدمين، Serial Numbers، وأي بيانات حساسة.
+
 

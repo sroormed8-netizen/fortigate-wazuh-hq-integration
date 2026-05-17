@@ -73,4 +73,23 @@ Minimum monthly report scope:
 - Top destination countries.
 - Blocked or high-risk events.
 
+## 6. Screenshots
+
+Screenshots are recommended after sanitization. Suggested path:
+
+```text
+assets/screenshots/
+```
+
+Recommended images:
+
+| File | Purpose |
+|---|---|
+| `fortigate-syslog-settings.png` | FortiGate Syslog configuration screen |
+| `wazuh-syslog-listener.png` | Wazuh UDP/514 listener verification |
+| `wazuh-fortigate-events.png` | FortiGate events visible in Wazuh |
+| `fortigate-dashboard-overview.png` | Final FortiGate dashboard overview |
+
+Before publishing, hide IP addresses, device names, usernames, serial numbers, and any sensitive operational data.
+
 

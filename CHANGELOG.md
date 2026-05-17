@@ -9,5 +9,6 @@
 - Added troubleshooting guide.
 - Added Wazuh and FortiGate configuration snippets.
 - Added sanitized FortiGate log sample.
+- Added public-safe screenshot guidance and asset structure.
 
 
